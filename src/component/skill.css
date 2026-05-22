@@ -1,0 +1,107 @@
+/* ─── Skill Container ────────────────────────────────────────── */
+.skill-container {
+  width: 100%;
+}
+
+.skill-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  position: relative;
+  display: inline-block;
+  color: var(--text-primary);
+}
+
+.skill-title::before {
+  content: '';
+  position: absolute;
+  bottom: -8px; left: 0;
+  width: 40px; height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* ─── Table ──────────────────────────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+tr:last-child { border-bottom: none; }
+
+tr:hover {
+  background: var(--accent-dim);
+}
+
+th {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: left;
+  vertical-align: middle;
+  padding: 1.2rem 1.5rem 1.2rem 0;
+  width: 220px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 1rem 0;
+  vertical-align: middle;
+}
+
+/* ─── Skill Badges ───────────────────────────────────────────── */
+td span {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.85rem;
+  margin: 0.25rem 0.35rem 0.25rem 0;
+  transition: border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  cursor: default;
+}
+
+td span:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  th {
+    display: none;
+  }
+
+  tr {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0;
+  }
+
+  /* Show category as a pseudo label above badges on mobile */
+  tr::before {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  td { padding: 0; }
+}
